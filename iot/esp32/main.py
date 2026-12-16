@@ -27,6 +27,11 @@ def conectar_wifi():
     wlan.active(True)
     if not wlan.isconnected():
         print("WiFi: conectando a", config.WIFI_SSID)
+        try:
+            wlan.disconnect()  # cancela un intento anterior a medias ("sta is connecting")
+        except OSError:
+            pass
+        time.sleep(0.5)
         wlan.connect(config.WIFI_SSID, config.WIFI_PASS)
         for _ in range(40):
             if wlan.isconnected():

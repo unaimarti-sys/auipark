@@ -20,8 +20,12 @@ import paho.mqtt.client as mqtt
 import requests
 from dotenv import load_dotenv
 
-load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+BASE = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(BASE, ".env"))
 ENV = os.environ
+# Rutas relativas del .env (el certificado de la CA) se resuelven desde esta carpeta, no desde donde se lance
+if ENV.get("MQTT_CA") and not os.path.isabs(ENV["MQTT_CA"]):
+    ENV["MQTT_CA"] = os.path.normpath(os.path.join(BASE, ENV["MQTT_CA"]))
 
 # Matrícula española actual: 4 números + 3 consonantes (sin vocales, Ñ ni Q)
 PATRON = re.compile(r"(\d{4})\s*-?\s*([BCDFGHJKLMNPRSTVWXYZ]{3})")

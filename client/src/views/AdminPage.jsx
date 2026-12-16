@@ -14,7 +14,9 @@ import {
   Gauge,
   CalendarCheck2,
   UserCheck,
+  DoorOpen,
 } from 'lucide-react';
+import AccessLog from '../components/panels/AccessLog.jsx';
 import Spinner from '../components/ui/Spinner.jsx';
 import api from '../services/api.js';
 import { useAuth, ROLE_LABELS } from '../controllers/AuthContext.jsx';
@@ -27,6 +29,7 @@ const TABS = [
   { key: 'services', label: 'Servicios', icon: Sparkles },
   { key: 'users', label: 'Usuarios y roles', icon: Users },
   { key: 'reservations', label: 'Reservas', icon: Ticket },
+  { key: 'accesses', label: 'Barrera', icon: DoorOpen },
 ];
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -821,6 +824,7 @@ export default function AdminPage() {
           {tab === 'services' && <ServicesTab />}
           {tab === 'users' && <UsersTab />}
           {tab === 'reservations' && <ReservationsTab />}
+          {tab === 'accesses' && <AccessLog endpoint="/admin/accesses?limit=200" showParking />}
         </div>
       </div>
     </div>

@@ -3,6 +3,7 @@
 #  - apache:  Apache2 + PHP 8.3 + SSL autofirmado (página de estado y proxy /app/ → Vercel)
 #  - backup:  pg_dump diario de la base de datos de Supabase
 #  - zabbix:  Zabbix 7.0 LTS (servidor + web + agente + su base de datos)
+#  - mosquitto: broker MQTT con TLS, usuarios y ACL (Sprint 3, barreras ESP32)
 #  Arranque:  cp .env.example .env  (rellenar)  →  docker compose up -d --build
 # =====================================================================
 name: auipark-infra
@@ -87,5 +88,19 @@ services:
       - zabbix-server
     restart: unless-stopped
 
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: auipark-mosquitto
+    ports:
+      - "${MQTT_TLS_PORT:-8883}:8883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - ./mosquitto/certs:/mosquitto/certs:ro
+      - mosquitto-data:/mosquitto/data
+    environment:
+      TZ: Europe/Madrid
+    restart: unless-stopped
+
 volumes:
   zabbix-db:
+  mosquitto-data:

@@ -11,6 +11,8 @@ export const config = {
   supabaseSecretKey: env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY,
   // Geoapify (importación de parkings reales y buscador de direcciones)
   geoapifyKey: env.GEOAPIFY_API_KEY || '1e5878597d5c45b78db4ee1910d3a776',
+  // Clave compartida con el lector de matrículas (cabecera X-Device-Key)
+  barrierApiKey: env.BARRIER_API_KEY,
   nodeEnv: env.NODE_ENV || 'development',
 };
 

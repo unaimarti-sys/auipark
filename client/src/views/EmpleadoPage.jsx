@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ClipboardList, LogOut, Search, Building2, RefreshCw } from 'lucide-react';
 import Spinner from '../components/ui/Spinner.jsx';
+import AccessLog from '../components/panels/AccessLog.jsx';
 import api from '../services/api.js';
 import { STATUS_LABELS, CAR_TYPES, formatDateTime } from '../models/reservation.model.js';
 import { formatPrice, availabilityPercent, PARKING_TYPE_LABELS } from '../models/parking.model.js';
@@ -210,6 +211,8 @@ export default function EmpleadoPage() {
             </div>
           )}
         </section>
+
+        {parking && <AccessLog endpoint="/empleado/accesses?limit=50" />}
       </div>
     </div>
   );

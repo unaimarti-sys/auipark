@@ -9,3 +9,15 @@ infra/.env
 infra/backups/
 subir_a_github.bat
 _git_log.txt
+
+# Sprint 3 (secretos de MQTT y del ESP32)
+infra/mosquitto/certs/
+infra/mosquitto/config/passwd
+iot/esp32/config.py
+iot/lector/.env
+__pycache__/
+iot/.venv/
+iot/firmware/
+infra/mosquitto/credenciales.local.txt
+iot/esp32/ca.der
+iot/lector/.venv/

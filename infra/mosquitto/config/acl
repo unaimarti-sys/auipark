@@ -1,0 +1,15 @@
+# AuiPark · ACL de Mosquitto (lo que no se permite, se deniega)
+
+# Lector de matrículas: envía órdenes a cualquier barrera y lee su estado
+user lector
+topic write auipark/barrera/+/cmd
+topic read  auipark/barrera/+/estado
+
+# Monitor (presentación / depuración): solo lectura de todo AuiPark
+user monitor
+topic read auipark/#
+
+# Cada barrera (usuario = id de la barrera) SOLO lee sus órdenes y SOLO escribe su estado.
+# %u se sustituye por el nombre de usuario: barrera-1-entrada no puede tocar barrera-1-salida.
+pattern read  auipark/barrera/%u/cmd
+pattern write auipark/barrera/%u/estado

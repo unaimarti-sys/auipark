@@ -1,4 +1,4 @@
-# AuiPark · Reserva de parkings (Sprint 2)
+# AuiPark · Reserva de parkings (Sprint 3)
 
 Aplicación web para encontrar parkings en un mapa y reservar una plaza con cálculo automático del precio.
 
@@ -60,3 +60,13 @@ docker compose up -d --build
 - Estado del servidor: https://localhost · App a través del proxy: https://localhost/app/
 - Zabbix: http://localhost:8081 (usuario inicial `Admin` / `zabbix`)
 - Copias: `infra/backups/auipark_AAAA-MM-DD_HHMM.sql.gz`
+
+## Sprint 3 · Barrera física (ESP32 + cámara + MQTT)
+
+1. Supabase → SQL Editor: ejecutar `supabase/sprint3_barrera.sql`.
+2. Vercel: añadir `BARRIER_API_KEY` (por ejemplo, `openssl rand -hex 32`) y volver a desplegar.
+3. Broker: `infra/mosquitto/gen_certs.sh <IP del PC>`, después `gen_users.sh` y `docker compose up -d mosquitto`.
+4. ESP32: flashear MicroPython y subir `iot/esp32/*` con `config.py` y `ca.der`.
+5. Lector: `iot/lector` → `pip install -r requirements.txt`, `.env` y `python lector_matriculas.py`.
+
+Detalles en `docs/Documentacion_Tecnica_Sprint3.md`.

@@ -5,6 +5,8 @@ import * as Public from './controllers/public.controller.js';
 import * as Client from './controllers/client.controller.js';
 import * as Empleado from './controllers/empleado.controller.js';
 import * as Admin from './controllers/admin.controller.js';
+import * as Barrier from './controllers/barrier.controller.js';
+import { requireDevice } from './middlewares/device.js';
 
 const r = Router();
 const logged = requireRole();
@@ -32,6 +34,11 @@ r.get('/vehicles/mine', logged, handle(Client.myVehicles));
 r.get('/empleado/parking', empleado, handle(Empleado.myParking));
 r.get('/empleado/reservations', empleado, handle(Empleado.reservations));
 r.patch('/empleado/reservations/:code/salida', empleado, handle(Empleado.registerExit));
+
+// Barrera física (Sprint 3): lector de matrículas → API → MQTT → ESP32
+r.post('/barrier/check', requireDevice, handle(Barrier.check));
+r.get('/empleado/accesses', empleado, handle(Barrier.list));
+r.get('/admin/accesses', admin, handle(Barrier.list));
 
 // Administración
 r.get('/admin/stats', admin, handle(Admin.stats));

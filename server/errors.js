@@ -17,6 +17,7 @@ export function mapDbError(error) {
     SIN_PLAZAS: [409, 'No quedan plazas libres suficientes en este parking'],
     RESERVA_NO_EXISTE: [404, 'No existe ninguna reserva con ese código'],
     RESERVA_NO_CONFIRMADA: [409, 'La reserva ya está finalizada o cancelada'],
+    SENTIDO_NO_VALIDO: [422, 'Sentido no válido'],
     ESTADO_NO_VALIDO: [422, 'Estado no válido'],
   };
   const hit = map[error?.message];
